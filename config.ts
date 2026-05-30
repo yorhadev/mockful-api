@@ -37,9 +37,9 @@ export class ConfigLoader {
 
   private validate(config: unknown): config is MockConfig {
     if (typeof config !== "object" || config === null || Array.isArray(config)) return false;
-    for (const [path, methods] of Object.entries(config as Record<string, unknown>)) {
+    for (const [_path, methods] of Object.entries(config as Record<string, unknown>)) {
       if (typeof methods !== "object" || methods === null || Array.isArray(methods)) return false;
-      for (const [method, statuses] of Object.entries(methods as Record<string, unknown>)) {
+      for (const [_method, statuses] of Object.entries(methods as Record<string, unknown>)) {
         if (typeof statuses !== "object" || statuses === null || Array.isArray(statuses)) return false;
       }
     }

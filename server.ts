@@ -36,7 +36,7 @@ export class MockServer {
         message: "Mockful API is running",
         configLoaded: this.config !== null,
       };
-      console.log(`📥 ${method} ${path}`);
+      console.log(`${method} ${path}`);
       const headers = this.defaultHeaders();
       return new Response(JSON.stringify(body), { status: 200, headers });
     }
@@ -94,8 +94,8 @@ export class MockServer {
     }
 
     const logOverride = overrideStatus ? ` (override: ${overrideStatus})` : "";
-    console.log(`📥 ${method} ${path}${logOverride}`);
-    console.log(`📤 ${statusCode}`);
+    console.log(`${method} ${path}${logOverride}`);
+    console.log(`-> ${statusCode}`);
 
     const headers = this.defaultHeaders();
     if (responseBody === null) {
@@ -145,13 +145,13 @@ export class MockServer {
         this.watcher = Deno.watchFs(this.configLoader.getConfigPath());
         for await (const event of this.watcher) {
           if (event.kind === "modify" || event.kind === "create") {
-            console.log("🔄 Config file changed, reloading...");
+            console.log("Config file changed, reloading...");
             const newConfig = this.configLoader.load();
             this.config = newConfig;
             if (newConfig) {
-              console.log("✅ Configuration reloaded successfully");
+              console.log("Configuration reloaded successfully");
             } else {
-              console.log("❌ Failed to reload configuration");
+              console.log("Failed to reload configuration");
             }
           }
         }

@@ -1,6 +1,7 @@
 {
-  "name": "mockful-api",
+  "name": "@yorhadev/mockful-api",
   "version": "0.1.0",
+  "license": "MIT",
   "exports": {
     ".": "./main.ts",
     "./server": "./server.ts",
@@ -11,6 +12,9 @@
     "start": "deno run --allow-net --allow-read main.ts start",
     "init": "deno run --allow-write --allow-read main.ts init",
     "test": "deno test --allow-read --allow-write --allow-net"
+  },
+  "publish": {
+    "include": ["*.ts", "deno.json", "README.md", "LICENSE"]
   },
   "imports": {
     "@std/assert": "jsr:@std/assert@1"
