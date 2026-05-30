@@ -1,0 +1,6 @@
+{
+    "deno.enable": true,
+    "json.schemaDownload.trustedDomains": {
+        "https://raw.githubusercontent.com/": true
+    }
+}
