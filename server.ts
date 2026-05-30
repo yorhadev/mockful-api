@@ -1,5 +1,17 @@
 import { ConfigLoader, type MockConfig } from "./config.ts";
 
+/**
+ * Server-side request handling for mockful-api.
+ * Routes requests based on path, method, and optional
+ * status override header.
+ * @module
+ */
+/**
+ * HTTP server that serves mock responses based on a JSON config file.
+ *
+ * Supports CORS, per-request status overrides via the
+ * `x-mockful-response` header, and hot-reload on config changes.
+ */
 export class MockServer {
   private port: number;
   private configLoader: ConfigLoader;
@@ -7,6 +19,7 @@ export class MockServer {
   private abortController: AbortController;
   private watcher: Deno.FsWatcher | null = null;
 
+  /** Create a new MockServer and load the initial config. */
   constructor(port: number = 3000) {
     this.port = port;
     this.configLoader = new ConfigLoader();
@@ -14,6 +27,11 @@ export class MockServer {
     this.abortController = new AbortController();
   }
 
+  /**
+   * Handle an incoming HTTP request.
+   * Routes by path + method, applies optional `x-mockful-response`
+   * header override, and adds CORS headers.
+   */
   handler = (req: Request): Response => {
     const url = new URL(req.url);
     const path = url.pathname;
@@ -121,10 +139,12 @@ export class MockServer {
     });
   }
 
+  /** Override the config directly (useful for testing). */
   public setConfig(config: MockConfig | null): void {
     this.config = config;
   }
 
+  /** Start the server and begin watching for config changes. */
   public async start(): Promise<void> {
     this.startWatching();
 
@@ -161,6 +181,7 @@ export class MockServer {
     })();
   }
 
+  /** Stop the server and close the file watcher. */
   public stop(): void {
     this.abortController.abort();
     this.watcher?.close();

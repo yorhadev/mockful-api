@@ -1,3 +1,20 @@
+/**
+ * Mockful API — Lightweight Deno HTTP mock server.
+ *
+ * Config-driven: define routes, HTTP methods, and response status codes
+ * in a single `mockful.json` file. Built-in CORS, hot-reload, and
+ * per-request status override via the `x-mockful-response` header.
+ *
+ * @module
+ *
+ * @example
+ * ```ts
+ * import { MockServer } from "@yorhadev/mockful-api/server";
+ *
+ * const server = new MockServer(3000);
+ * await server.start();
+ * ```
+ */
 import { MockServer } from "./server.ts";
 
 const args = Deno.args;

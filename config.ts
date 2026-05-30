@@ -1,3 +1,20 @@
+/**
+ * Config types and loader for mockful-api.
+ *
+ * @module
+ *
+ * @example
+ * ```ts
+ * import { ConfigLoader } from "@yorhadev/mockful-api/config";
+ *
+ * const loader = new ConfigLoader("mockful.json");
+ * const config = loader.load();
+ * ```
+ */
+/**
+ * Configuration shape for mockful-api.
+ * Maps URL paths → HTTP methods → status codes → response bodies.
+ */
 export interface MockConfig {
   [path: string]: {
     [method: string]: {
@@ -6,14 +23,17 @@ export interface MockConfig {
   };
 }
 
+/** Loads and validates mockful.json configuration from disk. */
 export class ConfigLoader {
   private configPath: string;
   private config: MockConfig | null = null;
 
+  /** Create a new ConfigLoader with the given config file path. */
   constructor(configPath: string = "mockful.json") {
     this.configPath = configPath;
   }
 
+  /** Load and validate the config file from disk. Returns null on failure. */
   public load(): MockConfig | null {
     try {
       const content = Deno.readTextFileSync(this.configPath);
@@ -46,10 +66,12 @@ export class ConfigLoader {
     return true;
   }
 
+  /** Return the currently loaded config, or null if not loaded. */
   public getConfig(): MockConfig | null {
     return this.config;
   }
 
+  /** Return the path to the config file. */
   public getConfigPath(): string {
     return this.configPath;
   }
