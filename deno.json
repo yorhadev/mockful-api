@@ -1,6 +1,6 @@
 {
   "name": "@yorhadev/mockful-api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight Deno HTTP mock server. Define routes, methods, and status codes in a JSON config.",
   "license": "MIT",
   "exports": {
